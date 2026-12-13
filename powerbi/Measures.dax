@@ -1,14 +1,25 @@
 // Create each measure separately on the Results table.
+
 Students = COUNTROWS(Results)
 
 Passed Students = SUM(Results[Passed])
 
-Pass Rate = DIVIDE([Passed Students], [Students])
+Failed Students = CALCULATE([Students], Results[Grade] = "F")
+
+Absent Students = CALCULATE([Students], Results[Grade] = "AB")
+
+Pass Rate = DIVIDE([Passed Students], [Students], 0)
+
+Average Score = DIVIDE(AVERAGE(Results[Score]), 100)
+
+Highest Score = DIVIDE(MAX(Results[Score]), 100)
 
 Average Attendance = DIVIDE(AVERAGE(Results[Attendance]), 100)
 
 Low Attendance = SUM(Results[Low])
 
-Average Score = DIVIDE(AVERAGE(Results[Score]), 100)
-
 Toppers = COALESCE(CALCULATE([Students], Results[RankInClass] = 1), 0)
+
+High Risk Students = CALCULATE([Students], Results[RiskLevel] = "High Risk")
+
+Intervention Needed = CALCULATE([Students], Results[RiskLevel] <> "Low Risk")
