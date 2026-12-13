@@ -1,0 +1,14 @@
+// Create each measure separately on the Results table.
+Students = COUNTROWS(Results)
+
+Passed Students = SUM(Results[Passed])
+
+Pass Rate = DIVIDE([Passed Students], [Students])
+
+Average Attendance = DIVIDE(AVERAGE(Results[Attendance]), 100)
+
+Low Attendance = SUM(Results[Low])
+
+Average Score = DIVIDE(AVERAGE(Results[Score]), 100)
+
+Toppers = COALESCE(CALCULATE([Students], Results[RankInClass] = 1), 0)

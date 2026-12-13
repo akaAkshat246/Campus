@@ -1,0 +1,5 @@
+ID,Name,Section,Python,SQL,Maths,English,Statistics,Present,Held,Grade,Score,Attendance,Low,Passed,RankInClass
+S001,Aanya Sharma,A,98,97,96,95,94,98,100,A+,96.0,98.0,0,1,1
+S002,Aarav Khan,A,94,95,96,97,98,74,100,A+,96.0,74.0,1,1,1
+S022,Aarav Khan,B,93,98,87,72,88,69,100,A,87.6,69.0,1,1,1
+S055,Priya Verma,C,78,71,82,89,88,96,100,A,81.6,96.0,0,1,1

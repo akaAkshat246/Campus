@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rollbook • Academic Overview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f5f9;
+      color: #182544;
+      font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    main, nav { width: min(1160px, 94%); margin: auto; }
+    header { background: #142346; color: #fff; }
+    nav, .row, .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    nav { height: 64px; font-size: 20px; }
+    nav b::before { content: '▥'; color: #7de1ca; margin-right: 10px; }
+    small, .label { font-size: 12px; letter-spacing: 0.8px; font-weight: 650; text-transform: uppercase; }
+    nav small { color: #b9c8e3; }
+    h1 { letter-spacing: -0.6px; margin: 0; font-size: 30px; }
+    p { color: #596782; margin: 4px 0 0; }
+    main > .row { margin: 24px 0 18px; }
+    select, button, input {
+      font: inherit;
+      border: 1px solid #d9dfea;
+      padding: 8px 13px;
+      background: #fff;
+      color: inherit;
+      border-radius: 9px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    select, button { cursor: pointer; }
+    button:hover, select:hover { border-color: #b8c4db; }
+    button:focus-visible, select:focus-visible, input:focus-visible, tbody tr:focus-visible {
+      outline: 2px solid #304fbe;
+      outline-offset: 2px;
+    }
+    button.active, button.primary {
+      background: #304fbe;
+      color: #fff;
+      border-color: #304fbe;
+    }
+    button.active:hover, button.primary:hover { background: #2641a3; border-color: #2641a3; }
+    section {
+      display: grid;
+      gap: 15px;
+      grid-template-columns: repeat(4, 1fr);
+      margin-bottom: 16px;
+    }
+    article {
+      background: #fff;
+      border: 1px solid #e0e5ef;
+      border-radius: 16px;
+      padding: 19px;
+    }
+    article strong {
+      display: block;
+      font-size: 32px;
+      letter-spacing: -1px;
+      margin-top: 4px;
+      line-height: 1.15;
+    }
+    section article:first-child { background: #203975; color: #fff; border-color: #203975; }
+    section article:last-child strong { color: #ad4b1a; }
+    .charts { grid-template-columns: 1fr 1fr; }
+    h2 { font-size: 17px; margin: 0 0 13px; }
+    .bars {
+      display: flex;
+      height: 136px;
+      align-items: flex-end;
+      gap: 3%;
+      text-align: center;
+    }
+    .bars div { flex: 1; font-size: 13px; color: #506080; font-weight: 600; }
+    .bars i {
+      display: block;
+      border-radius: 6px 6px 0 0;
+      background: #4969d6;
+      margin: 5px auto;
+      width: 75%;
+      transition: height 0.2s ease;
+    }
+    .track {
+      height: 11px;
+      background: #edf0f8;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .track i {
+      display: block;
+      height: 100%;
+      background: #119482;
+      border-radius: 8px;
+      transition: width 0.2s ease;
+    }
+    .track i.low { background: #d97724; }
+    .line {
+      display: grid;
+      grid-template-columns: 88px 1fr 64px;
+      gap: 12px;
+      align-items: center;
+      margin: 16px 0 0;
+      font-size: 14px;
+    }
+    .line b { text-align: right; }
+    .scroll { overflow-x: auto; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: left;
+      white-space: nowrap;
+      margin-top: 14px;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #edf0f5;
+      font-size: 14px;
+    }
+    th {
+      background: #f6f8fc;
+      color: #506080;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    tbody tr { cursor: pointer; transition: background-color 0.12s ease; }
+    tbody tr:hover { background: #eff4ff; }
+    tbody tr.empty { cursor: default; text-align: center; color: #596782; }
+    tbody tr.empty:hover { background: transparent; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .warn { color: #a24011; background: #fff1df; }
+    .good { color: #006858; background: #daf6ee; }
+    dialog {
+      border: 0;
+      border-radius: 18px;
+      padding: 24px;
+      width: min(460px, 92%);
+      color: inherit;
+      box-shadow: 0 20px 50px rgba(16, 32, 70, 0.25);
+    }
+    dialog::backdrop { background: rgba(16, 32, 70, 0.52); }
+    footer { padding: 20px 0 40px; color: #5d6780; font-size: 13px; }
+    input { width: 200px; max-width: 100%; }
+    @media (max-width: 740px) {
+      section { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .charts { grid-template-columns: 1fr; }
+      article { padding: 14px; }
+      nav small { font-size: 10px; }
+      button, select { font-size: 13px; padding: 8px 10px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav><b>Rollbook</b><small>TERM 01 &nbsp;/&nbsp; SAMPLE DATA</small></nav>
+  </header>
+  <main>
+    <div class="row">
+      <div>
+        <h1>Student performance</h1>
+        <p>Exam results and attendance across five subjects</p>
+      </div>
+      <div class="controls">
+        <select id="sec" aria-label="Section"><option value="">All sections</option></select>
+        <select id="gr" aria-label="Grade"><option value="">All grades</option></select>
+        <button type="button" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <section id="cards"></section>
+
+    <section class="charts">
+      <article>
+        <h2>Grade distribution</h2>
+        <div id="bars" class="bars"></div>
+      </article>
+      <article>
+        <h2>Pass rate by section</h2>
+        <div id="rates"></div>
+      </article>
+    </section>
+
+    <article>
+      <div class="row">
+        <div id="tabs" class="controls"></div>
+        <div class="controls">
+          <input id="q" type="search" placeholder="Search name or ID" aria-label="Search students">
+          <button type="button" class="primary" id="exportBtn">Export CSV ↓</button>
+        </div>
+      </div>
+      <p id="count"></p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student</th>
+              <th>Section</th>
+              <th>Score</th>
+              <th>Grade</th>
+              <th>Attendance</th>
+              <th>Class rank</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <footer>
+      Pass requires 40/100 in every subject. AB counts as zero for the average. Attendance below 75% is flagged separately. Ranks are fixed within each section.
+    </footer>
+  </main>
+
+  <dialog id="detail"></dialog>
+
+  <script>
+    const data = [{"ID":"S001","Name":"Aanya Sharma","Section":"A","Python":"98","SQL":"97","Maths":"96","English":"95","Statistics":"94","Present":98,"Held":100,"Grade":"A+","Score":96.0,"Attendance":98.0,"Low":0,"Passed":1,"RankInClass":1},{"ID":"S002","Name":"Aarav Khan","Section":"A","Python":"94","SQL":"95","Maths":"96","English":"97","Statistics":"98","Present":74,"Held":100,"Grade":"A+","Score":96.0,"Attendance":74.0,"Low":1,"Passed":1,"RankInClass":1},{"ID":"S003","Name":"Aditi Verma","Section":"A","Python":"90","SQL":"90","Maths":"90","English":"90","Statistics":"90","Present":75,"Held":100,"Grade":"A+","Score":90.0,"Attendance":75.0,"Low":0,"Passed":1,"RankInClass":2},{"ID":"S004","Name":"Arjun Sharma","Section":"A","Python":"89","SQL":"89","Maths":"89","English":"89","Statistics":"89","Present":80,"Held":100,"Grade":"A","Score":89.0,"Attendance":80.0,"Low":0,"Passed":1,"RankInClass":3},{"ID":"S005","Name":"Diya Khan","Section":"A","Python":"80","SQL":"80","Maths":"80","English":"80","Statistics":"80","Present":85,"Held":100,"Grade":"A","Score":80.0,"Attendance":85.0,"Low":0,"Passed":1,"RankInClass":4},{"ID":"S006","Name":"Dev Verma","Section":"A","Python":"79","SQL":"79","Maths":"79","English":"79","Statistics":"79","Present":90,"Held":100,"Grade":"B","Score":79.0,"Attendance":90.0,"Low":0,"Passed":1,"RankInClass":6},{"ID":"S007","Name":"Ishita Sharma","Section":"A","Python":"70","SQL":"70","Maths":"70","English":"70","Statistics":"70","Present":92,"Held":100,"Grade":"B","Score":70.0,"Attendance":92.0,"Low":0,"Passed":1,"RankInClass":7},{"ID":"S008","Name":"Kabir Khan","Section":"A","Python":"69","SQL":"69","Maths":"69","English":"69","Statistics":"69","Present":83,"Held":100,"Grade":"C","Score":69.0,"Attendance":83.0,"Low":0,"Passed":1,"RankInClass":8},{"ID":"S009","Name":"Kavya Verma","Section":"A","Python":"60","SQL":"60","Maths":"60","English":"60","Statistics":"60","Present":78,"Held":100,"Grade":"C","Score":60.0,"Attendance":78.0,"Low":0,"Passed":1,"RankInClass":9},{"ID":"S010","Name":"Krish Sharma","Section":"A","Python":"59","SQL":"59","Maths":"59","English":"59","Statistics":"59","Present":71,"Held":100,"Grade":"D","Score":59.0,"Attendance":71.0,"Low":1,"Passed":1,"RankInClass":10},{"ID":"S011","Name":"Meera Khan","Section":"A","Python":"50","SQL":"50","Maths":"50","English":"50","Statistics":"50","Present":89,"Held":100,"Grade":"D","Score":50.0,"Attendance":89.0,"Low":0,"Passed":1,"RankInClass":11},{"ID":"S012","Name":"Naman Verma","Section":"A","Python":"49","SQL":"49","Maths":"49","English":"49","Statistics":"49","Present":82,"Held":100,"Grade":"E","Score":49.0,"Attendance":82.0,"Low":0,"Passed":1,"RankInClass":12},{"ID":"S013","Name":"Nisha Sharma","Section":"A","Python":"40","SQL":"40","Maths":"40","English":"40","Statistics":"40","Present":75,"Held":100,"Grade":"E","Score":40.0,"Attendance":75.0,"Low":0,"Passed":1,"RankInClass":14},{"ID":"S014","Name":"Om Khan","Section":"A","Python":"39","SQL":"99","Maths":"99","English":"99","Statistics":"99","Present":99,"Held":100,"Grade":"F","Score":87.0,"Attendance":99.0,"Low":0,"Passed":0,"RankInClass":null},{"ID":"S015","Name":"Priya Verma","Section":"A","Python":"AB","SQL":"80","Maths":"70","English":"90","Statistics":"60","Present":68,"Held":100,"Grade":"AB","Score":60.0,"Attendance":68.0,"Low":1,"Passed":0,"RankInClass":null},{"ID":"S016","Name":"Rohan Sharma","Section":"A","Python":"0","SQL":"60","Maths":"50","English":"70","Statistics":"80","Present":72,"Held":100,"Grade":"F","Score":52.0,"Attendance":72.0,"Low":1,"Passed":0,"RankInClass":null},{"ID":"S017","Name":"Riya Khan","Section":"A","Python":"82","SQL":"77","Maths":"70","English":"81","Statistics":"89","Present":84,"Held":100,"Grade":"B","Score":79.8,"Attendance":84.0,"Low":0,"Passed":1,"RankInClass":5},{"ID":"S018","Name":"Samar Verma","Section":"A","Python":"55","SQL":"62","Maths":"78","English":"45","Statistics":"60","Present":76,"Held":100,"Grade":"C","Score":60.0,"Attendance":76.0,"Low":0,"Passed":1,"RankInClass":9},{"ID":"S019","Name":"Tara Sharma","Section":"A","Python":"43","SQL":"41","Maths":"42","English":"40","Statistics":"40","Present":74,"Held":100,"Grade":"E","Score":41.2,"Attendance":74.0,"Low":1,"Passed":1,"RankInClass":13},{"ID":"S020","Name":"Yash Khan","Section":"A","Python":"85","SQL":"84","Maths":"92","English":"90","Statistics":"99","Present":95,"Held":100,"Grade":"A+","Score":90.0,"Attendance":95.0,"Low":0,"Passed":1,"RankInClass":2},{"ID":"S021","Name":"Aanya Sharma","Section":"B","Python":"51","SQL":"36","Maths":"35","English":"35","Statistics":"32","Present":70,"Held":100,"Grade":"F","Score":37.8,"Attendance":70.0,"Low":1,"Passed":0,"RankInClass":null},{"ID":"S022","Name":"Aarav Khan","Section":"B","Python":"93","SQL":"98","Maths":"87","English":"72","Statistics":"88","Present":69,"Held":100,"Grade":"A","Score":87.6,"Attendance":69.0,"Low":1,"Passed":1,"RankInClass":1},{"ID":"S023","Name":"Aditi Verma","Section":"B","Python":"29","SQL":"31","Maths":"35","English":"36","Statistics":"45","Present":90,"Held":100,"Grade":"F","Score":35.2,"Attendance":90.0,"Low":0,"Passed":0,"RankInClass":null},{"ID":"S024","Name":"Arjun Sharma","Section":"B","Python":"68","SQL":"84","Maths":"82","English":"84","Statistics":"79","Present":64,"Held":100,"Grade":"B","Score":79.4,"Attendance":64.0,"Low":1,"Passed":1,"RankInClass":4},{"ID":"S025","Name":"Diya Khan","Section":"B","Python":"55","SQL":"59","Maths":"49","English":"66","Statistics":"68","Present":89,"Held":100,"Grade":"D","Score":59.4,"Attendance":89.0,"Low":0,"Passed":1,"RankInClass":10},{"ID":"S026","Name":"Dev Verma","Section":"B","Python":"59","SQL":"50","Maths":"47","English":"45","Statistics":"41","Present":63,"Held":100,"Grade":"E","Score":48.4,"Attendance":63.0,"Low":1,"Passed":1,"RankInClass":14},{"ID":"S027","Name":"Ishita Sharma","Section":"B","Python":"51","SQL":"50","Maths":"60","English":"51","Statistics":"59","Present":76,"Held":100,"Grade":"D","Score":54.2,"Attendance":76.0,"Low":0,"Passed":1,"RankInClass":13},{"ID":"S028","Name":"Kabir Khan","Section":"B","Python":"73","SQL":"90","Maths":"66","English":"88","Statistics":"79","Present":85,"Held":100,"Grade":"B","Score":79.2,"Attendance":85.0,"Low":0,"Passed":1,"RankInClass":5},{"ID":"S029","Name":"Kavya Verma","Section":"B","Python":"46","SQL":"36","Maths":"51","English":"43","Statistics":"60","Present":97,"Held":100,"Grade":"F","Score":47.2,"Attendance":97.0,"Low":0,"Passed":0,"RankInClass":null},{"ID":"S030","Name":"Krish Sharma","Section":"B","Python":"69","SQL":"85","Maths":"AB","English":"64","Statistics":"84","Present":86,"Held":100,"Grade":"AB","Score":60.4,"Attendance":86.0,"Low":0,"Passed":0,"RankInClass":null},{"ID":"S031","Name":"Meera Khan","Section":"B","Python":"47","SQL":"72","Maths":"52","English":"72","Statistics":"48","Present":77,"Held":100,"Grade":"D","Score":58.2,"Attendance":77.0,"Low":0,"Passed":1,"RankInClass":12},{"ID":"S032","Name":"Naman Verma","Section":"B","Python":"58","SQL":"64","Maths":"70","English":"55","Statistics":"49","Present":87,"Held":100,"Grade":"D","Score":59.2,"Attendance":87.0,"Low":0,"Passed":1,"RankInClass":11},{"ID":"S033","Name":"Nisha Sharma","Section":"B","Python":"55","SQL":"70","Maths":"57","English":"71","Statistics":"70","Present":86,"Held":100,"Grade":"C","Score":64.6,"Attendance":86.0,"Low":0,"Passed":1,"RankInClass":8},{"ID":"S034","Name":"Om Khan","Section":"B","Python":"85","SQL":"70","Maths":"82","English":"88","Statistics":"72","Present":67,"Held":100,"Grade":"B","Score":79.4,"Attendance":67.0,"Low":1,"Passed":1,"RankInClass":4},{"ID":"S035","Name":"Priya Verma","Section":"B","Python":"68","SQL":"64","Maths":"76","English":"78","Statistics":"73","Present":73,"Held":100,"Grade":"B","Score":71.8,"Attendance":73.0,"Low":1,"Passed":1,"RankInClass":6},{"ID":"S036","Name":"Rohan Sharma","Section":"B","Python":"80","SQL":"96","Maths":"94","English":"94","Statistics":"71","Present":77,"Held":100,"Grade":"A","Score":87.0,"Attendance":77.0,"Low":0,"Passed":1,"RankInClass":2},{"ID":"S037","Name":"Riya Khan","Section":"B","Python":"54","SQL":"39","Maths":"41","English":"37","Statistics":"31","Present":77,"Held":100,"Grade":"F","Score":40.4,"Attendance":77.0,"Low":0,"Passed":0,"RankInClass":null},{"ID":"S038","Name":"Samar Verma","Section":"B","Python":"91","SQL":"85","Maths":"73","English":"69","Statistics":"83","Present":76,"Held":100,"Grade":"A","Score":80.2,"Attendance":76.0,"Low":0,"Passed":1,"RankInClass":3},{"ID":"S039","Name":"Tara Sharma","Section":"B","Python":"80","SQL":"72","Maths":"66","English":"56","Statistics":"60","Present":94,"Held":100,"Grade":"C","Score":66.8,"Attendance":94.0,"Low":0,"Passed":1,"RankInClass":7},{"ID":"S040","Name":"Yash Khan","Section":"B","Python":"65","SQL":"59","Maths":"59","English":"50","Statistics":"65","Present":71,"Held":100,"Grade":"D","Score":59.6,"Attendance":71.0,"Low":1,"Passed":1,"RankInClass":9},{"ID":"S041","Name":"Aanya Sharma","Section":"C","Python":"82","SQL":"72","Maths":"66","English":"65","Statistics":"61","Present":100,"Held":100,"Grade":"C","Score":69.2,"Attendance":100.0,"Low":0,"Passed":1,"RankInClass":8},{"ID":"S042","Name":"Aarav Khan","Section":"C","Python":"74","SQL":"61","Maths":"83","English":"60","Statistics":"86","Present":71,"Held":100,"Grade":"B","Score":72.8,"Attendance":71.0,"Low":1,"Passed":1,"RankInClass":7},{"ID":"S043","Name":"Aditi Verma","Section":"C","Python":"56","SQL":"41","Maths":"61","English":"57","Statistics":"49","Present":70,"Held":100,"Grade":"D","Score":52.8,"Attendance":70.0,"Low":1,"Passed":1,"RankInClass":13},{"ID":"S044","Name":"Arjun Sharma","Section":"C","Python":"63","SQL":"70","Maths":"65","English":"67","Statistics":"59","Present":67,"Held":100,"Grade":"C","Score":64.8,"Attendance":67.0,"Low":1,"Passed":1,"RankInClass":9},{"ID":"S045","Name":"Diya Khan","Section":"C","Python":"48","SQL":"50","Maths":"30","English":"48","Statistics":"55","Present":98,"Held":100,"Grade":"F","Score":46.2,"Attendance":98.0,"Low":0,"Passed":0,"RankInClass":null},{"ID":"S046","Name":"Dev Verma","Section":"C","Python":"68","SQL":"64","Maths":"54","English":"47","Statistics":"53","Present":97,"Held":100,"Grade":"D","Score":57.2,"Attendance":97.0,"Low":0,"Passed":1,"RankInClass":11},{"ID":"S047","Name":"Ishita Sharma","Section":"C","Python":"51","SQL":"37","Maths":"60","English":"65","Statistics":"60","Present":90,"Held":100,"Grade":"F","Score":54.6,"Attendance":90.0,"Low":0,"Passed":0,"RankInClass":null},{"ID":"S048","Name":"Kabir Khan","Section":"C","Python":"83","SQL":"64","Maths":"75","English":"62","Statistics":"86","Present":79,"Held":100,"Grade":"B","Score":74.0,"Attendance":79.0,"Low":0,"Passed":1,"RankInClass":5},{"ID":"S049","Name":"Kavya Verma","Section":"C","Python":"83","SQL":"86","Maths":"73","English":"71","Statistics":"78","Present":82,"Held":100,"Grade":"B","Score":78.2,"Attendance":82.0,"Low":0,"Passed":1,"RankInClass":2},{"ID":"S050","Name":"Krish Sharma","Section":"C","Python":"85","SQL":"77","Maths":"61","English":"80","Statistics":"71","Present":73,"Held":100,"Grade":"B","Score":74.8,"Attendance":73.0,"Low":1,"Passed":1,"RankInClass":4},{"ID":"S051","Name":"Meera Khan","Section":"C","Python":"31","SQL":"39","Maths":"56","English":"54","Statistics":"53","Present":94,"Held":100,"Grade":"F","Score":46.6,"Attendance":94.0,"Low":0,"Passed":0,"RankInClass":null},{"ID":"S052","Name":"Naman Verma","Section":"C","Python":"43","SQL":"49","Maths":"70","English":"60","Statistics":"44","Present":82,"Held":100,"Grade":"D","Score":53.2,"Attendance":82.0,"Low":0,"Passed":1,"RankInClass":12},{"ID":"S053","Name":"Nisha Sharma","Section":"C","Python":"84","SQL":"60","Maths":"82","English":"75","Statistics":"82","Present":68,"Held":100,"Grade":"B","Score":76.6,"Attendance":68.0,"Low":1,"Passed":1,"RankInClass":3},{"ID":"S054","Name":"Om Khan","Section":"C","Python":"56","SQL":"50","Maths":"52","English":"40","Statistics":"43","Present":71,"Held":100,"Grade":"E","Score":48.2,"Attendance":71.0,"Low":1,"Passed":1,"RankInClass":14},{"ID":"S055","Name":"Priya Verma","Section":"C","Python":"78","SQL":"71","Maths":"82","English":"89","Statistics":"88","Present":96,"Held":100,"Grade":"A","Score":81.6,"Attendance":96.0,"Low":0,"Passed":1,"RankInClass":1},{"ID":"S056","Name":"Rohan Sharma","Section":"C","Python":"58","SQL":"67","Maths":"AB","English":"57","Statistics":"60","Present":75,"Held":100,"Grade":"AB","Score":48.4,"Attendance":75.0,"Low":0,"Passed":0,"RankInClass":null},{"ID":"S057","Name":"Riya Khan","Section":"C","Python":"58","SQL":"62","Maths":"62","English":"57","Statistics":"65","Present":96,"Held":100,"Grade":"C","Score":60.8,"Attendance":96.0,"Low":0,"Passed":1,"RankInClass":10},{"ID":"S058","Name":"Samar Verma","Section":"C","Python":"81","SQL":"71","Maths":"82","English":"71","Statistics":"64","Present":64,"Held":100,"Grade":"B","Score":73.8,"Attendance":64.0,"Low":1,"Passed":1,"RankInClass":6},{"ID":"S059","Name":"Tara Sharma","Section":"C","Python":"68","SQL":"74","Maths":"69","English":"95","Statistics":"68","Present":67,"Held":100,"Grade":"B","Score":74.8,"Attendance":67.0,"Low":1,"Passed":1,"RankInClass":4},{"ID":"S060","Name":"Yash Khan","Section":"C","Python":"47","SQL":"38","Maths":"39","English":"52","Statistics":"46","Present":84,"Held":100,"Grade":"F","Score":44.4,"Attendance":84.0,"Low":0,"Passed":0,"RankInClass":null}];
+    const grades = ['A+', 'A', 'B', 'C', 'D', 'E', 'F', 'AB'];
+    const sections = [...new Set(data.map(x => x.Section))].sort();
+    const subjects = ['Python', 'SQL', 'Maths', 'English', 'Statistics'];
+    const el = id => document.getElementById(id);
+    const [sec, gr, q, cards, bars, rates, tabs, rows, detail, count] =
+      ['sec', 'gr', 'q', 'cards', 'bars', 'rates', 'tabs', 'rows', 'detail', 'count'].map(el);
+
+    sections.forEach(s => sec.add(new Option('Section ' + s, s)));
+    grades.forEach(g => gr.add(new Option('Grade ' + g, g)));
+
+    let mode = 0;
+    let list = [];
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+    const sum = (a, k) => a.reduce((v, x) => v + x[k], 0);
+    const avg = (a, k) => (a.length ? sum(a, k) / a.length : 0);
+
+    function line(label, v, text, isLow = false) {
+      const pct = Math.max(0, Math.min(100, Number(v) || 0));
+      return (
+        '<div class="line">' +
+        '<span>' + esc(label) + '</span>' +
+        '<div class="track"><i class="' + (isLow ? 'low' : '') + '" style="width:' + pct + '%"></i></div>' +
+        '<b>' + esc(text) + '</b>' +
+        '</div>'
+      );
+    }
+
+    function change(n) {
+      mode = n;
+      render();
+    }
+
+    function render() {
+      const a = data.filter(x => (!sec.value || x.Section === sec.value) && (!gr.value || x.Grade === gr.value));
+
+      const cardData = [
+        ['Students', a.length],
+        ['Pass rate', a.length ? (100 * avg(a, 'Passed')).toFixed(1) + '%' : '—'],
+        ['Avg. attendance', a.length ? avg(a, 'Attendance').toFixed(1) + '%' : '—'],
+        ['Below 75%', sum(a, 'Low')]
+      ];
+      cards.innerHTML = cardData
+        .map(([label, val]) => '<article><div class="label">' + label + '</div><strong>' + val + '</strong></article>')
+        .join('');
+
+      const nums = grades.map(g => a.filter(x => x.Grade === g).length);
+      const maxBar = Math.max(1, ...nums);
+      bars.innerHTML = nums
+        .map((n, i) =>
+          '<div>' + n + '<i style="height:' + (85 * n / maxBar).toFixed(1) + 'px;background:' +
+          (i > 5 ? '#ec995c' : '#4969d6') + '"></i>' + grades[i] + '</div>'
+        )
+        .join('');
+
+      const activeSections = sections.filter(s => !sec.value || sec.value === s);
+      rates.innerHTML = activeSections.map(s => {
+        const group = a.filter(x => x.Section === s);
+        const v = 100 * avg(group, 'Passed');
+        return line('Section ' + s, v, group.length ? v.toFixed(1) + '%' : '—');
+      }).join('');
+
+      tabs.innerHTML = ['All students', 'Toppers', 'Low attendance']
+        .map((t, i) => '<button type="button" class="' + (i === mode ? 'active' : '') + '" data-mode="' + i + '">' + t + '</button>')
+        .join('');
+
+      const term = q.value.trim().toLowerCase();
+      list = a
+        .filter(x =>
+          (!mode || (mode === 1 ? x.RankInClass === 1 : x.Low === 1)) &&
+          (x.Name + ' ' + x.ID).toLowerCase().includes(term)
+        )
+        .sort((x, y) => {
+          const diff = mode === 2 ? x.Attendance - y.Attendance : y.Score - x.Score;
+          return diff !== 0 ? diff : x.ID.localeCompare(y.ID);
+        });
+
+      count.textContent = list.length + ' record' + (list.length === 1 ? '' : 's') +
+        ' · Select a student for subject marks. Search and tabs filter this table only.';
+
+      if (!list.length) {
+        rows.innerHTML = '<tr class="empty"><td colspan="7">No students match the current filters.</td></tr>';
+        return;
+      }
+
+      rows.innerHTML = list.map((x, i) =>
+        '<tr tabindex="0" data-idx="' + i + '">' +
+        '<td>' + esc(x.ID) + '</td>' +
+        '<td><b>' + esc(x.Name) + '</b></td>' +
+        '<td>' + esc(x.Section) + '</td>' +
+        '<td>' + Number(x.Score).toFixed(1) + '%</td>' +
+        '<td><span class="badge ' + (x.Passed ? 'good' : 'warn') + '">' + esc(x.Grade) + '</span></td>' +
+        '<td><span class="badge ' + (x.Low ? 'warn' : 'good') + '">' + Number(x.Attendance).toFixed(1) + '%</span></td>' +
+        '<td>' + (x.RankInClass || '—') + '</td>' +
+        '</tr>'
+      ).join('');
+    }
+
+    function show(i) {
+      const x = list[i];
+      if (!x) return;
+      detail.innerHTML =
+        '<div class="row">' +
+        '<b>' + esc(x.Name) + ' · ' + esc(x.ID) + '</b>' +
+        '<button type="button" id="closeDetail">Close</button>' +
+        '</div>' +
+        '<p>Section ' + esc(x.Section) + ' · Grade ' + esc(x.Grade) + ' · ' + x.Present + '/' + x.Held + ' classes attended</p>' +
+        subjects.map(s => {
+          const raw = x[s];
+          const num = raw === 'AB' ? 0 : Number(raw);
+          return line(s, num, raw, raw === 'AB' || num < 40);
+        }).join('');
+      el('closeDetail').onclick = () => detail.close();
+      detail.showModal();
+    }
+
+    function csvCell(v) {
+      const s = v === null || v === undefined ? '' : String(v);
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function downloadList() {
+      if (!data.length) return;
+      const keys = Object.keys(data[0]);
+      const csv = [keys.join(','), ...list.map(x => keys.map(k => csvCell(x[k])).join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'StudentList.csv';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    tabs.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-mode]');
+      if (btn) change(Number(btn.dataset.mode));
+    });
+
+    rows.addEventListener('click', e => {
+      const tr = e.target.closest('tr[data-idx]');
+      if (tr) show(Number(tr.dataset.idx));
+    });
+
+    rows.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const tr = e.target.closest('tr[data-idx]');
+      if (tr) {
+        e.preventDefault();
+        show(Number(tr.dataset.idx));
+      }
+    });
+
+    detail.addEventListener('click', e => {
+      if (e.target === detail) detail.close();
+    });
+
+    el('resetBtn').onclick = () => { sec.value = ''; gr.value = ''; q.value = ''; change(0); };
+    el('exportBtn').onclick = downloadList;
+    sec.onchange = gr.onchange = q.oninput = render;
+
+    render();
+  </script>
+</body>
+</html>

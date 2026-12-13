@@ -1,0 +1,9 @@
+# Build the Power BI submission
+
+1. Open Power BI Desktop and start a blank report. Use Get data → Text/CSV and select output/Results.csv. For an Oracle-backed version, import SP_RESULTS instead after running the database scripts. Use one source at a time.
+2. In Transform data, rename the query Results. Remove auto-generated Changed Type if it converts AB to an error. Keep ID, Name, Section, Grade and all five marks as text. Set Present, Held, Passed, Low and RankInClass to whole numbers. Score and Attendance are decimal numbers from 0 to 100. Close & Apply.
+3. Use New measure once per expression in Measures.dax. Format Pass Rate, Average Score and Average Attendance as percentages with one decimal. Keep the raw columns numeric. Set RankInClass to Don't summarize.
+4. On Overview use Section and Grade dropdown slicers. Place Students, Pass Rate, Average Attendance and Low Attendance on cards. Add a column chart of Students by Grade. For a drillable bar chart use Section then ID on the category axis with Pass Rate as value. Enable drill mode and select A to inspect student outcomes.
+5. On Class results add a Section slicer and two tables with ID, Name, Section, Grade, Score, Attendance and RankInClass. Filter the first visual to RankInClass = 1 and sort by section. Filter the second to Low = 1 and sort by Attendance ascending. Use ID to distinguish identical names.
+6. On Student detail drag ID into the drill-through filter well. Add a table with ID, Name, Python, SQL, Maths, English, Statistics, Present and Held. Right-click S002 in the toppers table to drill through. Expect 94, 95, 96, 97, 98 and 74 of 100 classes.
+7. Clear filters. Verify 60 students, 47 passes, 78.3% pass rate, 20 alerts and four toppers. Select A and expect 20 students, 85% pass rate and two toppers. Save as StudentPerformance.pbix. These Desktop steps remain unverified.
